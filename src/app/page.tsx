@@ -8,7 +8,6 @@ import FounderHeritageSection from "@/components/Hero/FounderHeritageSection";
 import WhyRishikulStack from "@/components/Motion/WhyRishikulStack";
 import RevealOnScroll from "@/components/Motion/RevealOnScroll";
 import AlumniCard from "@/components/Directory/AlumniCard";
-import LiveStreamPopup from "@/components/Events/LiveStreamPopup";
 import { EXECUTIVE_MEMBERS } from "@/lib/mockData";
 import { getAlumniList, getLifetimeAchievers, getShradhanjaliList, getEvents, getCommunityPosts, getLoggedInAlumni, getMembershipSettings } from "@/lib/store";
 import {
@@ -89,9 +88,6 @@ export default function HomePage() {
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Live Stream Popup (Shown without login, dismissible via cross button) */}
-      <LiveStreamPopup />
-
       {/* 1. Immersive Editorial Hero */}
       <EditorialHero registeredCount={alumniList.length} />
 
