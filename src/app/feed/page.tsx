@@ -36,7 +36,9 @@ import {
   Clock,
   UserPlus,
   ChevronDown,
-  Check
+  Check,
+  Play,
+  Radio
 } from "lucide-react";
 import {
   AlumniProfile,
@@ -505,6 +507,50 @@ export default function FeedPage() {
 
       {/* Main Responsive Grid Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 lg:pt-8">
+        {/* Alumni Meet YouTube Live Stream Banner (Mobile & Desktop) */}
+        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] border border-[#C5A059]/50 shadow-lg flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3 text-center lg:text-left">
+            <div className="hidden sm:flex w-10 h-10 rounded-xl bg-red-600 items-center justify-center flex-shrink-0 shadow-sm">
+              <Radio className="w-5 h-5 text-white animate-pulse" />
+            </div>
+            <div>
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-red-400">
+                <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
+                <span>YouTube Live Stream • Alumni Meet</span>
+              </div>
+              <h2 className="font-serif-heading text-base sm:text-lg font-bold text-[#FAF7F2]">
+                ऋषिकुल एल्युमनाई मीट — लाइव प्रसारण (Day 1 & Day 2)
+              </h2>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full lg:w-auto">
+            <a
+              href="https://youtube.com/live/ZZiQ4_wf3Os?feature=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
+            >
+              <span className="flex items-center gap-2">
+                <Play className="w-4 h-4 fill-current" />
+                Day 1 Live Stream
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-90" />
+            </a>
+            <a
+              href="https://youtube.com/live/1lMIc-Fi_Ns?feature=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
+            >
+              <span className="flex items-center gap-2">
+                <Play className="w-4 h-4 fill-current" />
+                Day 2 Live Stream
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-90" />
+            </a>
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
           {/* ============================================================== */}
