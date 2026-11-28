@@ -198,13 +198,13 @@ export default function EditorialHero({ registeredCount: propRegisteredCount }: 
         </div>
 
         {/* Alumni Meet YouTube Live Stream Links (Always Visible Above the Fold) */}
-        <div className="w-full max-w-2xl mb-10 p-3 sm:p-4 rounded-2xl bg-slate-950/75 border border-red-500/50 backdrop-blur-md shadow-xl">
+        <div className="w-full max-w-3xl mb-10 p-3 sm:p-4 rounded-2xl bg-slate-950/75 border border-red-500/50 backdrop-blur-md shadow-xl">
           <div className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-red-400 mb-2.5">
             <span className="w-2 h-2 rounded-full bg-red-500 animate-ping" />
             <Radio className="w-3.5 h-3.5" />
             <span>Alumni Meet • YouTube Live Stream</span>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <a
               href="https://youtube.com/live/ZZiQ4_wf3Os?feature=share"
               target="_blank"
@@ -212,10 +212,10 @@ export default function EditorialHero({ registeredCount: propRegisteredCount }: 
               className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
             >
               <span className="flex items-center gap-2">
-                <Play className="w-4 h-4 fill-current" />
-                Day 1 Live Stream
+                <Play className="w-4 h-4 fill-current flex-shrink-0" />
+                <span>Day 1 Live Stream</span>
               </span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-90" />
+              <ExternalLink className="w-3.5 h-3.5 opacity-90 flex-shrink-0" />
             </a>
             <a
               href="https://youtube.com/live/1lMIc-Fi_Ns?feature=share"
@@ -224,10 +224,22 @@ export default function EditorialHero({ registeredCount: propRegisteredCount }: 
               className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
             >
               <span className="flex items-center gap-2">
-                <Play className="w-4 h-4 fill-current" />
-                Day 2 Live Stream
+                <Play className="w-4 h-4 fill-current flex-shrink-0" />
+                <span>Day 2 Live Stream</span>
               </span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-90" />
+              <ExternalLink className="w-3.5 h-3.5 opacity-90 flex-shrink-0" />
+            </a>
+            <a
+              href="https://youtube.com/live/olJjakulvHg?feature=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-md"
+            >
+              <span className="flex items-center gap-2">
+                <Play className="w-4 h-4 fill-current flex-shrink-0" />
+                <span>Cultural Program (28 Nov)</span>
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-90 flex-shrink-0" />
             </a>
           </div>
         </div>

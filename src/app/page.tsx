@@ -149,11 +149,11 @@ export default function HomePage() {
                 ऋषिकुल एल्युमनाई मीट — लाइव प्रसारण (Alumni Meet Live)
               </h2>
               <p className="text-xs sm:text-sm text-amber-200/90 mt-1">
-                Watch Day 1 & Day 2 Alumni Meet broadcasts live on YouTube (No login required)
+                Watch Day 1, Day 2 &amp; Cultural Program (28 Nov 2026) live on YouTube (No login required)
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto">
               <a
                 href="https://youtube.com/live/ZZiQ4_wf3Os?feature=share"
                 target="_blank"
@@ -192,6 +192,28 @@ export default function HomePage() {
                     </div>
                     <div className="text-[11px] text-slate-300 group-hover:text-white/90 truncate">
                       YouTube Public Link
+                    </div>
+                  </div>
+                </div>
+                <ExternalLink className="w-4 h-4 text-amber-300 group-hover:text-white flex-shrink-0" />
+              </a>
+
+              <a
+                href="https://youtube.com/live/olJjakulvHg?feature=share"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/10 hover:bg-red-600/90 border border-[#C5A059]/50 hover:border-red-400 text-white transition-all shadow-md group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center flex-shrink-0 shadow-sm">
+                    <Play className="w-5 h-5 fill-current text-white" />
+                  </div>
+                  <div className="text-left min-w-0">
+                    <div className="font-bold text-sm text-amber-300 group-hover:text-white">
+                      Cultural Program
+                    </div>
+                    <div className="text-[11px] text-slate-300 group-hover:text-white/90 truncate">
+                      28 Nov 2026 • YouTube Live
                     </div>
                   </div>
                 </div>

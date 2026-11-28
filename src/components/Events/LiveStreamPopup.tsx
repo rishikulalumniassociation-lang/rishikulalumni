@@ -14,6 +14,11 @@ const LIVE_STREAMS = [
     subtitle: "Alumni Meet — Day 2 Sessions & Valedictory",
     url: "https://youtube.com/live/1lMIc-Fi_Ns?feature=share",
   },
+  {
+    day: "Cultural Program (28 Nov 2026)",
+    subtitle: "Alumni Meet — Cultural Program Live Broadcast",
+    url: "https://youtube.com/live/olJjakulvHg?feature=share",
+  },
 ];
 
 export default function LiveStreamPopup() {
@@ -73,7 +78,7 @@ export default function LiveStreamPopup() {
           ऋषिकुल एल्युमनाई मीट — लाइव प्रसारण
         </h2>
         <p className="text-xs sm:text-sm text-slate-600 mb-5">
-          नीचे दिए गए लिंक पर क्लिक करके Day 1 और Day 2 का सीधा प्रसारण (YouTube Live) देखें:
+          नीचे दिए गए लिंक पर क्लिक करके Day 1, Day 2 एवं Cultural Program (28 Nov 2026) का सीधा प्रसारण (YouTube Live) देखें:
         </p>
 
         {/* Day 1 & Day 2 Live Stream Links */}

@@ -519,11 +519,11 @@ export default function FeedPage() {
                 <span>YouTube Live Stream • Alumni Meet</span>
               </div>
               <h2 className="font-serif-heading text-base sm:text-lg font-bold text-[#FAF7F2]">
-                ऋषिकुल एल्युमनाई मीट — लाइव प्रसारण (Day 1 & Day 2)
+                ऋषिकुल एल्युमनाई मीट — लाइव प्रसारण (Day 1, Day 2 &amp; Cultural Program)
               </h2>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full lg:w-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-auto">
             <a
               href="https://youtube.com/live/ZZiQ4_wf3Os?feature=share"
               target="_blank"
@@ -531,10 +531,10 @@ export default function FeedPage() {
               className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
             >
               <span className="flex items-center gap-2">
-                <Play className="w-4 h-4 fill-current" />
-                Day 1 Live Stream
+                <Play className="w-4 h-4 fill-current flex-shrink-0" />
+                <span>Day 1 Live Stream</span>
               </span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-90" />
+              <ExternalLink className="w-3.5 h-3.5 opacity-90 flex-shrink-0" />
             </a>
             <a
               href="https://youtube.com/live/1lMIc-Fi_Ns?feature=share"
@@ -543,10 +543,22 @@ export default function FeedPage() {
               className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
             >
               <span className="flex items-center gap-2">
-                <Play className="w-4 h-4 fill-current" />
-                Day 2 Live Stream
+                <Play className="w-4 h-4 fill-current flex-shrink-0" />
+                <span>Day 2 Live Stream</span>
               </span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-90" />
+              <ExternalLink className="w-3.5 h-3.5 opacity-90 flex-shrink-0" />
+            </a>
+            <a
+              href="https://youtube.com/live/olJjakulvHg?feature=share"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm transition-all shadow-sm"
+            >
+              <span className="flex items-center gap-2">
+                <Play className="w-4 h-4 fill-current flex-shrink-0" />
+                <span>Cultural Program (28 Nov)</span>
+              </span>
+              <ExternalLink className="w-3.5 h-3.5 opacity-90 flex-shrink-0" />
             </a>
           </div>
         </div>
