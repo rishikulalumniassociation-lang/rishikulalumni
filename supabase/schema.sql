@@ -93,6 +93,9 @@ ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS demise_tribute TEXT;
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS gender TEXT DEFAULT 'Male';
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS auth_user_id UUID REFERENCES auth.users(id) ON DELETE SET NULL;
 ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS is_migrated BOOLEAN DEFAULT FALSE;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS is_rishikul_stambh BOOLEAN DEFAULT FALSE;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS donation_amount BIGINT;
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS donation_note TEXT;
 
 -- Drop NOT NULL constraint on specialization (for UG alumni who do not have PG specialization)
 ALTER TABLE public.profiles ALTER COLUMN specialization DROP NOT NULL;
@@ -106,6 +109,7 @@ CREATE INDEX IF NOT EXISTS idx_profiles_dob ON public.profiles(date_of_birth);
 CREATE INDEX IF NOT EXISTS idx_profiles_expert ON public.profiles(is_expert) WHERE is_expert = TRUE;
 CREATE INDEX IF NOT EXISTS idx_profiles_auth_user_id ON public.profiles(auth_user_id);
 CREATE INDEX IF NOT EXISTS idx_profiles_is_migrated ON public.profiles(is_migrated);
+CREATE INDEX IF NOT EXISTS idx_profiles_rishikul_stambh ON public.profiles(is_rishikul_stambh) WHERE is_rishikul_stambh = TRUE;
 
 -- ==============================================================================
 -- 3. Lifetime Achievers Table (हॉल ऑफ फेम)

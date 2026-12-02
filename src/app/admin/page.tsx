@@ -38,8 +38,10 @@ import {
   ChevronRight,
   Crown,
   QrCode,
-  Settings
+  Settings,
+  IndianRupee
 } from "lucide-react";
+import { PillarIcon } from "@/components/Common/RishikulStambhBadge";
 import {
   getAlumniList,
   saveAlumniList,
@@ -108,6 +110,11 @@ export default function AdminDashboardPage() {
   const [activeDeceasedAlumnus, setActiveDeceasedAlumnus] = useState<AlumniProfile | null>(null);
   const [demiseDateInput, setDemiseDateInput] = useState<string>("2026-03-01");
   const [demiseTributeInput, setDemiseTributeInput] = useState<string>("");
+
+  // Mark / Edit Rishikul Stambh (Distinguished Donor) Modal State
+  const [activeStambhAlumnus, setActiveStambhAlumnus] = useState<AlumniProfile | null>(null);
+  const [stambhAmountInput, setStambhAmountInput] = useState<string>("50000");
+  const [stambhNoteInput, setStambhNoteInput] = useState<string>("");
 
   // Password reset execution modal
   const [activeResetModalReq, setActiveResetModalReq] = useState<PasswordResetRequest | null>(null);
@@ -312,6 +319,42 @@ export default function AdminDashboardPage() {
     await loadAllData();
     alert(`${activeDeceasedAlumnus.fullName} has been marked as Expired. Their tribute is now live in the Shradhanjali Hall!`);
     setActiveDeceasedAlumnus(null);
+  };
+
+  // 2B. MARK OR UPDATE ALUMNUS AS RISHIKUL STAMBH (DISTINGUISHED DONOR)
+  const handleSaveRishikulStambh = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!activeStambhAlumnus) return;
+
+    const parsedAmount = Number(stambhAmountInput);
+    if (!parsedAmount || parsedAmount <= 0) {
+      alert("कृपया मान्य दान राशि (Donation Amount) दर्ज करें।");
+      return;
+    }
+
+    await updateAlumniProfile(activeStambhAlumnus.id, {
+      isRishikulStambh: true,
+      donationAmount: parsedAmount,
+      donationNote: stambhNoteInput.trim() || undefined,
+    });
+    const fresh = await getAlumniList(true);
+    setAlumniList(fresh);
+    alert(`${activeStambhAlumnus.fullName} को 'ऋषिकुल स्तंभ' (विशिष्ट दानदाता) के रूप में चिन्हित कर दिया गया है!`);
+    setActiveStambhAlumnus(null);
+  };
+
+  const handleRemoveRishikulStambh = async () => {
+    if (!activeStambhAlumnus) return;
+    if (!confirm(`क्या आप ${activeStambhAlumnus.fullName} से 'ऋषिकुल स्तंभ' बैज हटाना चाहते हैं?`)) return;
+
+    await updateAlumniProfile(activeStambhAlumnus.id, {
+      isRishikulStambh: false,
+      donationAmount: undefined,
+      donationNote: undefined,
+    });
+    const fresh = await getAlumniList(true);
+    setAlumniList(fresh);
+    setActiveStambhAlumnus(null);
   };
 
   // 3. RESOLVE PASSWORD RESET REQUEST
@@ -941,7 +984,7 @@ export default function AdminDashboardPage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <select
                         value={a.membershipTier}
                         disabled={a.isDeceased}
@@ -953,6 +996,27 @@ export default function AdminDashboardPage() {
                         <option value="Patron Member">Patron Member</option>
                         <option value="Annual Member">Annual Member</option>
                       </select>
+
+                      {/* MARK / EDIT RISHIKUL STAMBH (DISTINGUISHED DONOR) */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveStambhAlumnus(a);
+                          setStambhAmountInput(a.donationAmount ? String(a.donationAmount) : "50000");
+                          setStambhNoteInput(a.donationNote || "");
+                        }}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition-colors border ${
+                          a.isRishikulStambh
+                            ? "bg-gradient-to-r from-rose-900 to-amber-900 text-amber-200 border-amber-400 hover:from-rose-800 hover:to-amber-800 shadow-xs"
+                            : "bg-rose-50 text-rose-900 border-rose-200 hover:bg-rose-100"
+                        }`}
+                        title="Mark or Edit ऋषिकुल स्तंभ (Distinguished Donor)"
+                      >
+                        <PillarIcon className="w-3.5 h-3.5" />
+                        {a.isRishikulStambh
+                          ? `ऋषिकुल स्तंभ (₹${(a.donationAmount || 0).toLocaleString("en-IN")})`
+                          : "Mark ऋषिकुल स्तंभ"}
+                      </button>
 
                       {/* MARK AS EXPIRED / DECEASED BUTTON */}
                       {!a.isDeceased && (
@@ -1816,6 +1880,84 @@ export default function AdminDashboardPage() {
           </div>
         )}
       </div>
+
+      {/* Modal: MARK OR EDIT RISHIKUL STAMBH (DISTINGUISHED DONOR) */}
+      {activeStambhAlumnus && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in">
+          <div className="relative w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-2 border-rose-800">
+            <h3 className="font-serif-heading text-2xl font-bold text-rose-900 mb-1 flex items-center gap-2">
+              <PillarIcon className="w-6 h-6 text-rose-800" />
+              ऋषिकुल स्तंभ (विशिष्ट दानदाता)
+            </h3>
+            <p className="text-xs text-slate-600 mb-4">
+              <strong>{activeStambhAlumnus.fullName}</strong> को &apos;ऋषिकुल स्तंभ&apos; सम्मान बैज दें और उनका विशेष आर्थिक सहयोग दर्ज करें।
+              <span className="block mt-1 text-[11px] text-amber-800 font-medium">
+                नोट: दान राशि केवल समर्पित &apos;ऋषिकुल स्तंभ&apos; पेज पर दिखेगी; डायरेक्टरी व होमपेज पर केवल बैज दिखेगा।
+              </span>
+            </p>
+
+            <form onSubmit={handleSaveRishikulStambh} className="space-y-4">
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                  Donation Amount / आर्थिक सहयोग राशि (₹) *
+                </label>
+                <div className="relative">
+                  <IndianRupee className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={stambhAmountInput}
+                    onChange={(e) => setStambhAmountInput(e.target.value)}
+                    placeholder="e.g. 50000 or 100000"
+                    className="w-full pl-9 pr-4 py-2.5 text-sm font-bold bg-[#FAF7F2] border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-rose-800"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
+                  Optional Note / विवरण (वैकल्पिक)
+                </label>
+                <input
+                  type="text"
+                  value={stambhNoteInput}
+                  onChange={(e) => setStambhNoteInput(e.target.value)}
+                  placeholder="e.g. Alumni Meet 2026 Special Contribution"
+                  className="w-full px-4 py-2.5 text-sm bg-[#FAF7F2] border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-rose-800"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                {activeStambhAlumnus.isRishikulStambh && (
+                  <button
+                    type="button"
+                    onClick={handleRemoveRishikulStambh}
+                    className="px-3 py-2.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-bold hover:bg-red-100"
+                  >
+                    Remove Badge
+                  </button>
+                )}
+                <div className="flex items-center gap-2 ml-auto">
+                  <button
+                    type="button"
+                    onClick={() => setActiveStambhAlumnus(null)}
+                    className="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-900 to-amber-900 text-amber-200 text-xs font-bold hover:from-rose-800 hover:to-amber-800 shadow-md"
+                  >
+                    Save ऋषिकुल स्तंभ
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Modal: MARK REGISTERED ALUMNUS AS EXPIRED / DECEASED */}
       {activeDeceasedAlumnus && (

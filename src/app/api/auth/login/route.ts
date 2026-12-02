@@ -51,6 +51,9 @@ function rowToPrivateProfile(row: Record<string, unknown>) {
     joinedDate: row.joined_date as string,
     authUserId: (row.auth_user_id as string) || undefined,
     isMigrated: Boolean(row.is_migrated),
+    isRishikulStambh: Boolean(row.is_rishikul_stambh),
+    donationAmount: row.donation_amount != null ? Number(row.donation_amount) : undefined,
+    donationNote: (row.donation_note as string | undefined) || undefined,
   };
 }
 

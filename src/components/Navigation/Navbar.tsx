@@ -28,6 +28,7 @@ import {
 import { isAdminAuthenticated, setAdminAuthenticated, getLoggedInAlumni, setLoggedInAlumni } from "@/lib/store";
 import { AlumniProfile } from "@/types";
 import MembershipTicker from "@/components/Navigation/MembershipTicker";
+import { PillarIcon } from "@/components/Common/RishikulStambhBadge";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -68,6 +69,7 @@ export default function Navbar() {
     { name: "Directory", href: "/directory", icon: Users },
     { name: "Gallery", href: "/community", icon: Camera },
     { name: "Lifetime Member", href: "/membership/permanent", icon: Crown },
+    { name: "ऋषिकुल स्तंभ", href: "/rishikul-stambh", icon: PillarIcon },
     { name: "Ayurveda Experts", href: "/experts", icon: Stethoscope },
     { name: "Achievements", href: "/achievements", icon: Sparkles },
     { name: "Hall of Fame", href: "/achievers", icon: Award },

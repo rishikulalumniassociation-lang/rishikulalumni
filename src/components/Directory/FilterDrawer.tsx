@@ -229,19 +229,27 @@ export default function FilterDrawer({
               Membership Category
             </label>
             <div className="grid grid-cols-2 gap-2">
-              {["All", "Non-Paid Member", "Life Member", "Patron Member"].map((tier) => (
+              {[
+                { value: "All", label: "All" },
+                { value: "Rishikul Stambh", label: "ऋषिकुल स्तंभ" },
+                { value: "Life Member", label: "Life Member" },
+                { value: "Non-Paid Member", label: "Non-Paid Member" },
+                { value: "Patron Member", label: "Patron Member" },
+              ].map((tier) => (
                 <button
-                  key={tier}
+                  key={tier.value}
                   type="button"
-                  onClick={() => onFilterChange("membershipTier", tier === "All" ? "" : tier)}
+                  onClick={() => onFilterChange("membershipTier", tier.value === "All" ? "" : tier.value)}
                   className={`py-2 px-2 rounded-lg text-xs font-medium border text-center transition-colors truncate ${
-                    (tier === "All" && !filters.membershipTier) ||
-                    filters.membershipTier === tier
-                      ? "bg-[#2D5A43] text-white border-[#2D5A43]"
+                    (tier.value === "All" && !filters.membershipTier) ||
+                    filters.membershipTier === tier.value
+                      ? tier.value === "Rishikul Stambh"
+                        ? "bg-rose-900 text-amber-200 border-amber-400"
+                        : "bg-[#2D5A43] text-white border-[#2D5A43]"
                       : "bg-white text-slate-700 border-slate-200 hover:bg-[#F3ECE2]"
                   }`}
                 >
-                  {tier}
+                  {tier.label}
                 </button>
               ))}
             </div>

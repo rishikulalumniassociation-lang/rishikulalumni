@@ -101,6 +101,9 @@ function rowToProfile(row: Record<string, unknown>): AlumniProfile {
     isVerified: row.is_verified as boolean,
     approvalStatus: row.approval_status as AlumniProfile["approvalStatus"],
     joinedDate: row.joined_date as string,
+    isRishikulStambh: Boolean(row.is_rishikul_stambh),
+    donationAmount: row.donation_amount != null ? Number(row.donation_amount) : undefined,
+    donationNote: (row.donation_note as string | undefined) || undefined,
   };
 }
 
@@ -154,6 +157,9 @@ function profileToRow(p: AlumniProfile): Record<string, unknown> {
     is_verified: p.isVerified,
     approval_status: p.approvalStatus,
     joined_date: p.joinedDate,
+    is_rishikul_stambh: p.isRishikulStambh ?? false,
+    donation_amount: p.donationAmount ?? null,
+    donation_note: p.donationNote ?? null,
   };
 }
 
@@ -309,7 +315,10 @@ export const PUBLIC_PROFILE_SELECT = `
   created_at,
   updated_at,
   auth_user_id,
-  is_migrated
+  is_migrated,
+  is_rishikul_stambh,
+  donation_amount,
+  donation_note
 `.replace(/\s+/g, " ").trim();
 
 let inFlightAlumniPromise: Promise<AlumniProfile[]> | null = null;
@@ -463,6 +472,9 @@ export async function updateAlumniProfile(id: string, updates: Partial<AlumniPro
   if (updates.isVerified !== undefined) snakeUpdates.is_verified = updates.isVerified;
   if (updates.approvalStatus !== undefined) snakeUpdates.approval_status = updates.approvalStatus;
   if (updates.membershipTier !== undefined) snakeUpdates.membership_tier = updates.membershipTier;
+  if (updates.isRishikulStambh !== undefined) snakeUpdates.is_rishikul_stambh = updates.isRishikulStambh;
+  if (updates.donationAmount !== undefined) snakeUpdates.donation_amount = updates.donationAmount ?? null;
+  if (updates.donationNote !== undefined) snakeUpdates.donation_note = updates.donationNote ?? null;
   if (updates.isDeceased !== undefined) snakeUpdates.is_deceased = updates.isDeceased;
   if (updates.dateOfDemise !== undefined) snakeUpdates.date_of_demise = updates.dateOfDemise;
   if (updates.demiseTribute !== undefined) snakeUpdates.demise_tribute = updates.demiseTribute;

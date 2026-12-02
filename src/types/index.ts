@@ -129,6 +129,11 @@ export interface AlumniProfile {
   isVerified: boolean;
   approvalStatus: ApprovalStatus;
   joinedDate: string;
+
+  // Rishikul Stambh (Distinguished Donor) Tracking by Admin
+  isRishikulStambh?: boolean;
+  donationAmount?: number;
+  donationNote?: string;
 }
 
 export interface PasswordResetRequest {

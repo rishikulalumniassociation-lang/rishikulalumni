@@ -5,6 +5,7 @@ import QRCode from "qrcode";
 import { toPng } from "html-to-image";
 import { Download, Share2, ShieldCheck, Award, Sparkles, RefreshCw, GraduationCap, Crown } from "lucide-react";
 import { AlumniProfile } from "@/types";
+import RishikulStambhBadge from "@/components/Common/RishikulStambhBadge";
 
 interface DigitalIdCardProps {
   alumni: AlumniProfile;
@@ -178,10 +179,13 @@ export default function DigitalIdCard({ alumni }: DigitalIdCardProps) {
                   <Crown className="w-2.5 h-2.5 fill-slate-950" />
                 </div>
               )}
+              {alumni.isRishikulStambh && (
+                <RishikulStambhBadge variant="icon" className="absolute top-1 right-1" />
+              )}
             </div>
 
             <div className="flex-1 min-w-0 pr-1">
-              <div className="flex items-start gap-1">
+              <div className="flex items-start gap-1 flex-wrap">
                 <h3 className="font-serif-heading text-base sm:text-lg font-bold text-white leading-tight break-words line-clamp-2">
                   {alumni.fullName}
                 </h3>
@@ -189,6 +193,11 @@ export default function DigitalIdCard({ alumni }: DigitalIdCardProps) {
                   <ShieldCheck className="w-4 h-4 text-[#C5A059] flex-shrink-0 mt-0.5" />
                 )}
               </div>
+              {alumni.isRishikulStambh && (
+                <div className="mt-1">
+                  <RishikulStambhBadge variant="pill" className="text-[9px] px-2 py-0.5" />
+                </div>
+              )}
               {alumni.fullNameHindi && (
                 <p className="text-[11px] text-amber-200/90 font-medium truncate">
                   {alumni.fullNameHindi}

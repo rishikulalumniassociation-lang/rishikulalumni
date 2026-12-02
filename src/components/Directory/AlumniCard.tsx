@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { AlumniProfile } from "@/types";
+import RishikulStambhBadge, { PillarIcon } from "@/components/Common/RishikulStambhBadge";
 import {
   MapPin,
   GraduationCap,
@@ -210,12 +211,15 @@ export default function AlumniCard({
 
   const isLifeMember = alumni.membershipTier === "Life Member";
   const isPatronMember = alumni.membershipTier === "Patron Member";
+  const isRishikulStambh = Boolean(alumni.isRishikulStambh);
 
   return (
     <div
       onClick={() => onSelect && onSelect(alumni)}
       className={`group relative rounded-2xl p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between cursor-pointer overflow-hidden ${
-        isLifeMember
+        isRishikulStambh
+          ? "bg-gradient-to-br from-[#FFFDF9] via-[#FDF2F2] to-[#F8E7D8] border-2 border-rose-800/80 shadow-lg hover:shadow-2xl hover:border-rose-700 ring-2 ring-amber-400/50"
+          : isLifeMember
           ? "bg-gradient-to-br from-[#FFFDF8] via-[#FAF3E2] to-[#F4E6CC] border-2 border-[#C5A059] shadow-md hover:shadow-xl hover:border-amber-500 ring-1 ring-amber-400/40"
           : isPatronMember
           ? "bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0A0F1D] text-slate-100 border-2 border-[#C5A059] shadow-lg hover:shadow-2xl hover:border-amber-400"
@@ -223,16 +227,19 @@ export default function AlumniCard({
       }`}
     >
       {/* Distinction Top Strip */}
-      {isLifeMember && (
+      {isRishikulStambh ? (
+        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-rose-900 via-[#C5A059] to-rose-900 shadow-xs" />
+      ) : isLifeMember ? (
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-[#C5A059] to-amber-600 shadow-xs" />
-      )}
-      {isPatronMember && (
+      ) : isPatronMember ? (
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#0F172A] via-[#C5A059] to-[#0F172A] shadow-xs" />
-      )}
+      ) : null}
 
-      {/* Subtle Background Watermark for Life Member */}
-      {isLifeMember && (
-        <div className="absolute -bottom-8 -right-8 w-36 h-36 rounded-full border-[10px] border-[#C5A059]/10 pointer-events-none select-none" />
+      {/* Subtle Background Watermark for Life Member / Rishikul Stambh */}
+      {(isLifeMember || isRishikulStambh) && (
+        <div className={`absolute -bottom-8 -right-8 w-36 h-36 rounded-full border-[10px] pointer-events-none select-none ${
+          isRishikulStambh ? "border-rose-800/10" : "border-[#C5A059]/10"
+        }`} />
       )}
 
       <div>
@@ -240,7 +247,9 @@ export default function AlumniCard({
         <div className="flex items-start justify-between gap-3 mb-4">
           <div className="relative">
             <div className={`w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden relative flex-shrink-0 transition-all ${
-              isLifeMember
+              isRishikulStambh
+                ? "border-2 border-rose-800 ring-2 ring-amber-400/70 shadow-md bg-rose-50"
+                : isLifeMember
                 ? "border-2 border-amber-500 ring-2 ring-[#C5A059]/50 shadow-md bg-amber-50"
                 : isPatronMember
                 ? "border-2 border-[#C5A059] ring-2 ring-amber-400/50 shadow-md bg-slate-900"
@@ -256,6 +265,9 @@ export default function AlumniCard({
                   <Crown className="w-2.5 h-2.5 fill-slate-950" />
                 </div>
               )}
+              {isRishikulStambh && (
+                <RishikulStambhBadge variant="icon" className="absolute top-1 right-1" />
+              )}
             </div>
             {alumni.isVerified && (
               <span
@@ -269,6 +281,7 @@ export default function AlumniCard({
 
           <div className="flex flex-col items-end gap-1.5">
             {renderBatchBadges()}
+            {isRishikulStambh && <RishikulStambhBadge variant="pill" />}
             {isLifeMember ? (
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-amber-400 via-[#C5A059] to-amber-500 text-slate-950 shadow-xs border border-amber-300">
                 <Crown className="w-3 h-3 text-slate-950 fill-slate-950" />
@@ -295,6 +308,11 @@ export default function AlumniCard({
             }`}>
               {alumni.fullName}
             </h3>
+            {isRishikulStambh && (
+              <span title="ऋषिकुल स्तंभ • विशिष्ट दानदाता (Distinguished Donor)" className="text-rose-800 shrink-0">
+                <PillarIcon className="w-4 h-4" />
+              </span>
+            )}
             {isLifeMember && (
               <span title="Paid Life Member (आजीवन सदस्य)">
                 <Crown className="w-4 h-4 text-amber-600 fill-amber-500 shrink-0" />
@@ -310,7 +328,10 @@ export default function AlumniCard({
           )}
         </div>
 
-        {/* Paid Life Member Distinction Banner */}
+        {/* Rishikul Stambh & Paid Life Member Distinction Banners */}
+        {isRishikulStambh && (
+          <RishikulStambhBadge variant="banner" className="mb-2" />
+        )}
         {isLifeMember && (
           <div className="mb-3 px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-200/85 via-amber-100 to-amber-200/85 border border-amber-300/90 flex items-center justify-between shadow-2xs">
             <span className="text-[10.5px] font-extrabold text-amber-950 flex items-center gap-1">
