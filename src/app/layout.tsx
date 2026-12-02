@@ -4,7 +4,6 @@ import Navbar from "@/components/Navigation/Navbar";
 import MobileNav from "@/components/Navigation/MobileNav";
 import Footer from "@/components/Navigation/Footer";
 import PWARegistration from "@/components/Common/PWARegistration";
-import LiveStreamPopup from "@/components/Events/LiveStreamPopup";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -83,9 +82,6 @@ export default function RootLayout({
 
         {/* Mobile First Bottom Sticky Navigation */}
         <MobileNav />
-
-        {/* Global Alumni Meet Live Stream Popup on Any Page Load */}
-        <LiveStreamPopup />
       </body>
     </html>
   );

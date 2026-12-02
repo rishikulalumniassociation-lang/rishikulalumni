@@ -28,9 +28,7 @@ import {
   Camera,
   Play,
   FileText,
-  Crown,
-  Radio,
-  ExternalLink
+  Crown
 } from "lucide-react";
 import { AlumniProfile, LifetimeAchiever, ShradhanjaliRecord, AssociationEvent, CommunityPost } from "@/types";
 
@@ -134,95 +132,6 @@ export default function HomePage() {
           </div>
         </div>
       </div>
-
-      {/* 2.5 Alumni Meet YouTube Live Stream Section (Mobile & Desktop) */}
-      <section className="bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#0F172A] border-b-2 border-[#C5A059]/40 py-6 sm:py-8 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-6">
-            <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-bold uppercase tracking-wider mb-2 shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                <Radio className="w-3.5 h-3.5" />
-                <span>YouTube Live Stream</span>
-              </div>
-              <h2 className="font-serif-heading text-xl sm:text-2xl font-bold text-[#FAF7F2]">
-                ऋषिकुल एल्युमनाई मीट — लाइव प्रसारण (Alumni Meet Live)
-              </h2>
-              <p className="text-xs sm:text-sm text-amber-200/90 mt-1">
-                Watch Day 1, Day 2 &amp; Cultural Program (28 Nov 2026) live on YouTube (No login required)
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full lg:w-auto">
-              <a
-                href="https://youtube.com/live/ZZiQ4_wf3Os?feature=share"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/10 hover:bg-red-600/90 border border-[#C5A059]/50 hover:border-red-400 text-white transition-all shadow-md group"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center flex-shrink-0 shadow-sm">
-                    <Play className="w-5 h-5 fill-current text-white" />
-                  </div>
-                  <div className="text-left min-w-0">
-                    <div className="font-bold text-sm text-amber-300 group-hover:text-white">
-                      Day 1 Live Stream
-                    </div>
-                    <div className="text-[11px] text-slate-300 group-hover:text-white/90 truncate">
-                      YouTube Public Link
-                    </div>
-                  </div>
-                </div>
-                <ExternalLink className="w-4 h-4 text-amber-300 group-hover:text-white flex-shrink-0" />
-              </a>
-
-              <a
-                href="https://youtube.com/live/1lMIc-Fi_Ns?feature=share"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/10 hover:bg-red-600/90 border border-[#C5A059]/50 hover:border-red-400 text-white transition-all shadow-md group"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center flex-shrink-0 shadow-sm">
-                    <Play className="w-5 h-5 fill-current text-white" />
-                  </div>
-                  <div className="text-left min-w-0">
-                    <div className="font-bold text-sm text-amber-300 group-hover:text-white">
-                      Day 2 Live Stream
-                    </div>
-                    <div className="text-[11px] text-slate-300 group-hover:text-white/90 truncate">
-                      YouTube Public Link
-                    </div>
-                  </div>
-                </div>
-                <ExternalLink className="w-4 h-4 text-amber-300 group-hover:text-white flex-shrink-0" />
-              </a>
-
-              <a
-                href="https://youtube.com/live/olJjakulvHg?feature=share"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-white/10 hover:bg-red-600/90 border border-[#C5A059]/50 hover:border-red-400 text-white transition-all shadow-md group"
-              >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center flex-shrink-0 shadow-sm">
-                    <Play className="w-5 h-5 fill-current text-white" />
-                  </div>
-                  <div className="text-left min-w-0">
-                    <div className="font-bold text-sm text-amber-300 group-hover:text-white">
-                      Cultural Program
-                    </div>
-                    <div className="text-[11px] text-slate-300 group-hover:text-white/90 truncate">
-                      28 Nov 2026 • YouTube Live
-                    </div>
-                  </div>
-                </div>
-                <ExternalLink className="w-4 h-4 text-amber-300 group-hover:text-white flex-shrink-0" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* 3. FOUNDER & MARTYR STUDENT HERITAGE PILLARS (Malaviya Ji & Shaheed Jagdish Vats) */}
       <FounderHeritageSection />

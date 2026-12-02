@@ -19,6 +19,8 @@ import {
   CheckCircle,
   RefreshCw,
   SlidersHorizontal,
+  Play,
+  ExternalLink,
 } from 'lucide-react';
 import { CommunityPost, AlumniProfile, PostCategory } from '@/types';
 import {
@@ -35,6 +37,27 @@ import CreatePostModal from '@/components/Community/CreatePostModal';
 import MediaLightbox from '@/components/Community/MediaLightbox';
 import ReportPostModal from '@/components/Community/ReportPostModal';
 import PostCard from '@/components/Community/PostCard';
+
+const ALUMNI_MEET_VIDEOS = [
+  {
+    id: 'ZZiQ4_wf3Os',
+    title: 'Day 1 — Alumni Meet 2026',
+    subtitle: 'Inaugural Session & Day 1 Recording',
+    url: 'https://youtube.com/live/ZZiQ4_wf3Os?feature=share',
+  },
+  {
+    id: '1lMIc-Fi_Ns',
+    title: 'Day 2 — Alumni Meet 2026',
+    subtitle: 'Day 2 Sessions & Valedictory Recording',
+    url: 'https://youtube.com/live/1lMIc-Fi_Ns?feature=share',
+  },
+  {
+    id: 'olJjakulvHg',
+    title: 'Cultural Program (28 Nov 2026)',
+    subtitle: 'Alumni Meet Cultural Evening Recording',
+    url: 'https://youtube.com/live/olJjakulvHg?feature=share',
+  },
+];
 
 const CATEGORIES: { label: string; value: PostCategory; icon: React.ElementType }[] = [
   { label: 'All / सभी', value: 'All', icon: Sparkles },
@@ -69,6 +92,7 @@ export default function CommunityShowcasePage() {
   const [editingPost, setEditingPost] = useState<CommunityPost | null>(null);
   const [lightboxPost, setLightboxPost] = useState<CommunityPost | null>(null);
   const [reportingPost, setReportingPost] = useState<CommunityPost | null>(null);
+  const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
 
   // Status message
   const [statusMessage, setStatusMessage] = useState<{ type: 'success' | 'error' | 'info'; text: string } | null>(null);
@@ -321,6 +345,86 @@ export default function CommunityShowcasePage() {
 
       {/* Main Container */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 space-y-8">
+        {/* Alumni Meet 2026 Event Videos Archive */}
+        <section className="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-amber-500/30">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
+                <Video className="w-3.5 h-3.5" />
+                <span>YouTube Event Archive</span>
+              </span>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                ऋषिकुल एल्युमनाई मीट 2026 — इवेंट वीडियो (Event Videos)
+              </h2>
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              Day 1, Day 2 एवं Cultural Program के वीडियो कभी भी देखें
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {ALUMNI_MEET_VIDEOS.map((vid) => {
+              const isPlaying = activeVideoId === vid.id;
+              return (
+                <div
+                  key={vid.id}
+                  className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 shadow-xs flex flex-col justify-between"
+                >
+                  <div className="relative aspect-video bg-black">
+                    {isPlaying ? (
+                      <iframe
+                        src={`https://www.youtube.com/embed/${vid.id}?autoplay=1&rel=0`}
+                        title={vid.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full border-0"
+                      />
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setActiveVideoId(vid.id)}
+                        className="group relative w-full h-full block cursor-pointer text-left"
+                        aria-label={`Play ${vid.title}`}
+                      >
+                        <img
+                          src={`https://img.youtube.com/vi/${vid.id}/hqdefault.jpg`}
+                          alt={vid.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <div className="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+                          <span className="w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+                            <Play className="w-5 h-5 fill-current ml-0.5" />
+                          </span>
+                        </div>
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="p-3.5 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-sm text-slate-900 dark:text-white truncate">
+                        {vid.title}
+                      </h3>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        {vid.subtitle}
+                      </p>
+                    </div>
+                    <a
+                      href={vid.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 hover:bg-red-600 hover:text-white text-[11px] font-bold transition-colors flex-shrink-0"
+                    >
+                      <span>YouTube</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Search, Filter, Batch Bar */}
         <div className="bg-white dark:bg-slate-900 rounded-2xl p-4 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
           {/* Top Row: Search input + Batch Select + Sort By */}
