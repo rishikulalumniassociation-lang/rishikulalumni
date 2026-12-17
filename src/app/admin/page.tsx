@@ -113,7 +113,7 @@ export default function AdminDashboardPage() {
 
   // Mark / Edit Rishikul Stambh (Distinguished Donor) Modal State
   const [activeStambhAlumnus, setActiveStambhAlumnus] = useState<AlumniProfile | null>(null);
-  const [stambhAmountInput, setStambhAmountInput] = useState<string>("50000");
+  const [stambhAmountInput, setStambhAmountInput] = useState<string>("100000");
   const [stambhNoteInput, setStambhNoteInput] = useState<string>("");
 
   // Password reset execution modal
@@ -327,8 +327,8 @@ export default function AdminDashboardPage() {
     if (!activeStambhAlumnus) return;
 
     const parsedAmount = Number(stambhAmountInput);
-    if (!parsedAmount || parsedAmount <= 0) {
-      alert("कृपया मान्य दान राशि (Donation Amount) दर्ज करें।");
+    if (!parsedAmount || parsedAmount < 100000) {
+      alert("ऋषिकुल स्तंभ बैज केवल ₹1,00,000 या उससे अधिक के आर्थिक सहयोग के लिए है। कृपया कम से कम ₹1,00,000 दर्ज करें।");
       return;
     }
 
@@ -1002,7 +1002,7 @@ export default function AdminDashboardPage() {
                         type="button"
                         onClick={() => {
                           setActiveStambhAlumnus(a);
-                          setStambhAmountInput(a.donationAmount ? String(a.donationAmount) : "50000");
+                          setStambhAmountInput(a.donationAmount ? String(a.donationAmount) : "100000");
                           setStambhNoteInput(a.donationNote || "");
                         }}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition-colors border ${
@@ -1899,17 +1899,17 @@ export default function AdminDashboardPage() {
             <form onSubmit={handleSaveRishikulStambh} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold uppercase text-slate-700 mb-1">
-                  Donation Amount / आर्थिक सहयोग राशि (₹) *
+                  Donation Amount / आर्थिक सहयोग राशि (न्यूनतम ₹1,00,000) *
                 </label>
                 <div className="relative">
                   <IndianRupee className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
                   <input
                     type="number"
-                    min="1"
+                    min="100000"
                     required
                     value={stambhAmountInput}
                     onChange={(e) => setStambhAmountInput(e.target.value)}
-                    placeholder="e.g. 50000 or 100000"
+                    placeholder="e.g. 100000 or 200000"
                     className="w-full pl-9 pr-4 py-2.5 text-sm font-bold bg-[#FAF7F2] border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-rose-800"
                   />
                 </div>

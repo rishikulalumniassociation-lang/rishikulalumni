@@ -64,7 +64,7 @@ export default function RishikulStambhPage() {
 
           <p className="text-xs sm:text-sm md:text-base text-slate-200/90 max-w-2xl mx-auto mt-4 leading-relaxed">
             एसोसिएशन के वे गौरवशाली आजीवन सदस्य जिन्होंने संस्था के उत्थान, छात्र कल्याण एवं आयुर्वेद सेवा प्रकल्पों में{" "}
-            <span className="text-amber-300 font-bold">₹50,000 से ₹1,00,000+</span> तक का विशेष आर्थिक सहयोग प्रदान कर{" "}
+            <span className="text-amber-300 font-bold">₹1,00,000 या उससे अधिक</span> का विशेष आर्थिक सहयोग प्रदान कर{" "}
             <strong className="text-white">ऋषिकुल स्तंभ</strong> के रूप में संस्था को सुदृढ़ आधार प्रदान किया है।
           </p>
 
@@ -205,7 +205,7 @@ export default function RishikulStambhPage() {
                           <IndianRupee className="w-4 h-4 sm:w-5 sm:h-5 mr-0.5" />
                           {donor.donationAmount && donor.donationAmount > 0
                             ? donor.donationAmount.toLocaleString("en-IN")
-                            : "50,000+"}
+                            : "1,00,000+"}
                         </div>
                       </div>
                     </div>
