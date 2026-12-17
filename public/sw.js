@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rishikul-sangam-v2';
+const CACHE_NAME = 'rishikul-sangam-v3';
 
 // Static branding assets that do not change between builds
 const PRECACHE_ASSETS = [
@@ -42,9 +42,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // 1. Bypass API, Supabase, Cloudinary, and external calls (Network-Only)
+  // 1. Bypass API, Next.js RSC payloads (?_rsc=), Supabase, Cloudinary, and external calls (Network-Only)
   if (
     url.pathname.startsWith('/api/') ||
+    url.searchParams.has('_rsc') ||
     url.hostname.includes('supabase.co') ||
     url.hostname.includes('cloudinary.com') ||
     url.hostname !== self.location.hostname
